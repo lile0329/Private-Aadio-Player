@@ -60,6 +60,7 @@
     }
 
     .info {
+      display: none;
       text-align: left;
       padding: 16px;
       background: #f9f9f9;
@@ -133,11 +134,9 @@
 
     async function login() {
       let timer
-      const statusDiv = document.getElementById('status')
-      const cookie = localStorage.getItem('cookie')
 
       updateStatus('加载二维码...', 'waiting')
-      getLoginStatus(cookie)
+      renderLoginInfo()
 
       try {
         const res = await requestJson(`/login/qr/key?timestamp=${Date.now()}`)
@@ -149,13 +148,17 @@
 
         timer = setInterval(async () => {
           const statusRes = await checkStatus(key)
+          if (statusRes.code === 801) {
+            updateStatus('请打开网易云音乐 App 扫描二维码', 'waiting')
+            return
+          }
+          if (statusRes.code === 802) {
+            updateStatus('二维码已扫描，请在手机上确认登录', 'waiting')
+            return
+          }
           if (statusRes.code === 800) {
             updateStatus('二维码已过期，请刷新页面', 'error')
             clearInterval(timer)
-          } else if (statusRes.code === 801) {
-            updateStatus('二维码已扫描，请在手机上确认', 'waiting')
-          } else if (statusRes.code === 802) {
-            updateStatus('登录成功，正在保存信息...', 'waiting')
           } else if (statusRes.code === 803) {
             clearInterval(timer)
             updateStatus('授权登录成功！', 'success')
@@ -185,7 +188,7 @@
           },
           body: JSON.stringify({ cookie }),
         })
-        document.querySelector('#info').textContent = JSON.stringify(res, null, 2)
+        renderLoginInfo(res)
       } catch (error) {
         console.error('获取登录状态失败:', error)
       }
@@ -195,6 +198,19 @@
       const statusDiv = document.getElementById('status')
       statusDiv.textContent = message
       statusDiv.className = 'status ' + type
+    }
+
+    function renderLoginInfo(payload) {
+      const info = document.querySelector('#info')
+      const data = payload && payload.data ? payload.data : payload
+      const profile = data && data.profile
+      if (profile && profile.nickname) {
+        info.style.display = 'block'
+        info.textContent = `当前账号：${profile.nickname}`
+      } else {
+        info.style.display = 'none'
+        info.textContent = ''
+      }
     }
 
     login()
