@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">Music assistant avatar</title>
+  <desc id="desc">A warm orange tabby cat avatar for the music assistant.</desc>
+  <defs>
+    <linearGradient id="bg" x1="24" y1="18" x2="136" y2="144" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffb15f"/>
+      <stop offset="1" stop-color="#ff7043"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="46" y1="34" x2="124" y2="134" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffb15c"/>
+      <stop offset="0.62" stop-color="#f27a2d"/>
+      <stop offset="1" stop-color="#d9551f"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="145%">
+      <feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#8a2b12" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <circle cx="80" cy="80" r="76" fill="url(#bg)"/>
+  <g filter="url(#shadow)">
+    <path d="M43 68 36 31c-1-6 5-10 10-6l28 22c4-1 8-1 12-1l28-22c5-4 11 0 10 6l-7 38c8 9 12 21 12 34 0 31-22 48-49 48s-49-17-49-48c0-13 4-25 12-34Z" fill="url(#fur)"/>
+    <path d="M48 37 67 54c-8 4-14 9-19 15l-4-27c-.4-2.6 1.8-4.6 4-5Z" fill="#ffd0a1"/>
+    <path d="M112 37 93 54c8 4 14 9 19 15l4-27c.4-2.6-1.8-4.6-4-5Z" fill="#ffd0a1"/>
+    <path d="M50 82c10-8 20-11 30-11s20 3 30 11" fill="none" stroke="#c94e1e" stroke-width="5" stroke-linecap="round" opacity=".34"/>
+    <path d="M59 53c4-5 9-8 15-9" fill="none" stroke="#cf5d24" stroke-width="6" stroke-linecap="round" opacity=".46"/>
+    <path d="M86 44c7 1 12 4 16 9" fill="none" stroke="#cf5d24" stroke-width="6" stroke-linecap="round" opacity=".46"/>
+    <path d="M80 47v19" fill="none" stroke="#cf5d24" stroke-width="6" stroke-linecap="round" opacity=".42"/>
+    <ellipse cx="59" cy="93" rx="8.5" ry="10.5" fill="#332019"/>
+    <ellipse cx="101" cy="93" rx="8.5" ry="10.5" fill="#332019"/>
+    <circle cx="62" cy="89" r="2.6" fill="#fff6df"/>
+    <circle cx="104" cy="89" r="2.6" fill="#fff6df"/>
+    <path d="M80 99c6 0 9 3 9 7 0 5-4 8-9 8s-9-3-9-8c0-4 3-7 9-7Z" fill="#5d2d25"/>
+    <path d="M80 104c3 0 5 1.3 5 3.2 0 2-2.2 3.5-5 3.5s-5-1.5-5-3.5c0-1.9 2-3.2 5-3.2Z" fill="#f9a69c"/>
+    <path d="M80 113c-4 8-12 9-18 4" fill="none" stroke="#5d2d25" stroke-width="4" stroke-linecap="round"/>
+    <path d="M80 113c4 8 12 9 18 4" fill="none" stroke="#5d2d25" stroke-width="4" stroke-linecap="round"/>
+    <path d="M42 105h27" stroke="#8b3e22" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
+    <path d="M43 115h27" stroke="#8b3e22" stroke-width="3.5" stroke-linecap="round" opacity=".45"/>
+    <path d="M118 105H91" stroke="#8b3e22" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
+    <path d="M117 115H90" stroke="#8b3e22" stroke-width="3.5" stroke-linecap="round" opacity=".45"/>
+  </g>
+</svg>
